@@ -1,0 +1,81 @@
+{
+  "purpose": "Robustness appendix documenting the DCC-MVHR collapse to the naive 100% hedge at daily frequency for GBP/EUR with a CIP-implied one-month forward.",
+  "sample": {
+    "n_total": 6873,
+    "n_train": 4475,
+    "train_range": [
+      "1999-01-05",
+      "2016-06-24"
+    ],
+    "eval_range": [
+      "2016-07-01",
+      "2025-11-04"
+    ]
+  },
+  "univariate_garch": {
+    "spot": {
+      "params": {
+        "mu": 0.0030806501185424193,
+        "omega": 0.001178750334928747,
+        "alpha[1]": 0.04795282892564233,
+        "beta[1]": 0.9486877287763311,
+        "nu": 9.068473847671475
+      },
+      "loglik": -2796.800339822909,
+      "bic": 5635.631987799363
+    },
+    "forward": {
+      "params": {
+        "mu": 0.0030357251696861297,
+        "omega": 0.0011742739760740527,
+        "alpha[1]": 0.04788929740173113,
+        "beta[1]": 0.9487756154299963,
+        "nu": 9.043860523242863
+      },
+      "loglik": -2797.0994486065338,
+      "bic": 5636.230205366613
+    }
+  },
+  "unconditional_correlation_zSzF": 0.9999083247689081,
+  "nu_init_harmonic_mean": 9.05615046161233,
+  "cdcc_fit_primary": {
+    "a": 1e-06,
+    "b": 1e-06,
+    "a_plus_b": 2e-06,
+    "loglik": 8670.093185505704,
+    "converged": true,
+    "correction": "Aielli (2013)"
+  },
+  "dcc_fit_robustness": {
+    "a": 1e-06,
+    "b": 1e-06,
+    "a_plus_b": 2e-06,
+    "loglik": 8670.093185505704,
+    "converged": true,
+    "correction": "Engle (2002) uncorrected"
+  },
+  "h_star_cdcc_eval_summary": {
+    "mean": 1.0002398650142825,
+    "std": 0.001883627552784575,
+    "min": 0.992159448504055,
+    "max": 1.0146140387912606,
+    "median": 0.9998699603812605
+  },
+  "rho_cdcc_eval_summary": {
+    "mean": 0.9999083248008911,
+    "std": 5.948617230273591e-10,
+    "min": 0.9999083073784112,
+    "max": 0.9999083297894031
+  },
+  "max_abs_diff_cdcc_vs_dcc_hstar": 1.7208456881689926e-14,
+  "static_ols_hedge_ratio": 0.9998613207968964,
+  "degeneracy_diagnostics": {
+    "rho_stdev_below_0_001": true,
+    "hstar_stdev_below_0_005": true,
+    "hstar_mean_in_099_101": true,
+    "cdcc_a_effectively_zero": true,
+    "cdcc_b_effectively_zero": true
+  },
+  "dcc_degenerate_to_naive_hedge": true,
+  "interpretation": "The bivariate cDCC-GARCH converges to (a, b) \u2248 (0, 0) with rho_t essentially constant at 0.9999 and h*_t \u2248 1.0002 throughout the evaluation sample. This degenerate solution is economically indistinguishable from the naive 100% hedge (Policy B) and provides no incremental information beyond what the parameter-free benchmark already delivers. Policy E (DCC-derived MVHR) is therefore NOT evaluated as a separate candidate in the main-body three-policy comparison (A, B, D); this appendix serves as its robustness documentation. The finding is a sharp confirmation of the estimation-error thesis of Wang, Wu and Yang (2015) and Cao and Conlon (2025): the optimal MVHR for a near-perfectly collinear spot-forward pair collapses to the parameter-free naive benchmark, so there is no room for sophisticated modelling to add value."
+}

@@ -1,0 +1,101 @@
+{
+  "config": {
+    "seed": 42,
+    "c_grid": [
+      0.6,
+      0.8,
+      1.0,
+      1.2,
+      1.5
+    ],
+    "tau_bps": 2.0,
+    "windows_per_year": 25
+  },
+  "sigma_bar": 0.013279636886868099,
+  "reference_policies": {
+    "A": {
+      "es_bps": 160.95222844479818,
+      "mean_pnl_bps": -2.69968423280572,
+      "sharpe_ann": -0.21610834696077297
+    },
+    "B": {
+      "es_bps": 8.288239538239182,
+      "mean_pnl_bps": -2.745932124592795,
+      "sharpe_ann": -6.627165817510661
+    },
+    "D_best": {
+      "es_bps": 124.10617204517844,
+      "mean_pnl_bps": -4.526200945654059,
+      "sharpe_ann": -0.5444454645601926
+    }
+  },
+  "policy_dprime_grid": [
+    {
+      "c": 0.6,
+      "mean_hr": 0.9935937670871323,
+      "es_bps": 9.151255788426935,
+      "dES_vs_A_pct": 94.31430314643606,
+      "dES_vs_B_pct": -10.412539915214603,
+      "he": 0.9995588448354306,
+      "mean_pnl_bps": -2.6594218963502074,
+      "sharpe_ann": -5.07345467809857,
+      "turnover_cost_bps": 0.011561915547841113
+    },
+    {
+      "c": 0.8,
+      "mean_hr": 0.9645763114417742,
+      "es_bps": 18.615377782812352,
+      "dES_vs_A_pct": 88.4342217795407,
+      "dES_vs_B_pct": -124.59990082245078,
+      "he": 0.9976067289477912,
+      "mean_pnl_bps": -2.426297741738515,
+      "sharpe_ann": -1.9872860268952441,
+      "turnover_cost_bps": 0.035482401499499404
+    },
+    {
+      "c": 1.0,
+      "mean_hr": 0.8930592781150654,
+      "es_bps": 39.6663676108141,
+      "dES_vs_A_pct": 75.35519203797885,
+      "dES_vs_B_pct": -378.58616329567536,
+      "he": 0.9887070287754413,
+      "mean_pnl_bps": -2.450521081334621,
+      "sharpe_ann": -0.9239884895342756,
+      "turnover_cost_bps": 0.06134289604962979
+    },
+    {
+      "c": 1.2,
+      "mean_hr": 0.7966210940002233,
+      "es_bps": 61.697156522677574,
+      "dES_vs_A_pct": 61.667410809513676,
+      "dES_vs_B_pct": -644.3939842475281,
+      "he": 0.9689699269676448,
+      "mean_pnl_bps": -2.3064104740988847,
+      "sharpe_ann": -0.5246352069123537,
+      "turnover_cost_bps": 0.09217067972883865
+    },
+    {
+      "c": 1.5,
+      "mean_hr": 0.6598152285383956,
+      "es_bps": 91.60547612519781,
+      "dES_vs_A_pct": 43.08530114162678,
+      "dES_vs_B_pct": -1005.2464845225646,
+      "he": 0.9185117472067141,
+      "mean_pnl_bps": -2.6458866593027417,
+      "sharpe_ann": -0.371394922784707,
+      "turnover_cost_bps": 0.09376265683066255
+    }
+  ],
+  "policy_dprime_best": {
+    "c": 0.6,
+    "mean_hr": 0.9935937670871323,
+    "es_bps": 9.151255788426935,
+    "dES_vs_A_pct": 94.31430314643606,
+    "dES_vs_B_pct": -10.412539915214603,
+    "he": 0.9995588448354306,
+    "mean_pnl_bps": -2.6594218963502074,
+    "sharpe_ann": -5.07345467809857,
+    "turnover_cost_bps": 0.011561915547841113
+  },
+  "interpretation": "Policy D' implements a continuous-scaled hedge ratio h_w = clip(sigma_cum_w / (c * sigma_bar), 0, 1). It tests whether a richer mapping from EGARCH forecast to hedge ratio survives the three-tier inference protocol that Policy D fails. The grid result above shows the descriptive performance; full SPA / DSR / CPCV inference requires re-running run_inference.py with the augmented window_pnl_with_dprime.csv as the input."
+}
